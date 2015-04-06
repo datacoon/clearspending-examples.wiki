@@ -7,7 +7,7 @@
 **id** - в случае отсутствия inn и kpp.  
 
 ### Примеры  
-http://api.clearspending.ru/mashapeapi/v3/suppliers/get/?inn=6450614330&kpp=645001001
+http://openapi.clearspending.ru/mashapeapi/v3/suppliers/get/?inn=6450614330&kpp=645001001
 
 
 ## Полнотекстовый поиск по поставщикам (search)  
@@ -37,11 +37,11 @@ http://api.clearspending.ru/mashapeapi/v3/suppliers/get/?inn=6450614330&kpp=6450
 
 ### Примеры полнотекстового поиска по поставщикам
 Поиск по региону:  
-http://api.clearspending.ru/mashapeapi/v3/suppliers/search/?regioncode=35  
+http://openapi.clearspending.ru/mashapeapi/v3/suppliers/search/?regioncode=35  
 Поиск по региону и форме организации:  
-http://api.clearspending.ru/mashapeapi/v3/suppliers/search/?regioncode=35&orgform=i94  
+http://openapi.clearspending.ru/mashapeapi/v3/suppliers/search/?regioncode=35&orgform=i94  
 Поиск по региону и форме организации с убыванием по сумме контрактов:
-http://api.clearspending.ru/mashapeapi/v3/suppliers/search/?regioncode=35&orgform=i94&sort=-contractsSum
+http://openapi.clearspending.ru/mashapeapi/v3/suppliers/search/?regioncode=35&orgform=i94&sort=-contractsSum
 
 
 ## Выборка по поставщикам (select)  
@@ -68,6 +68,6 @@ http://api.clearspending.ru/mashapeapi/v3/suppliers/search/?regioncode=35&orgfor
 
 ### Примеры выборки по поставщикам
 Поиск по региону и форме организации:  
-http://api.clearspending.ru/mashapeapi/v3/suppliers/select/?regioncode=35&orgform=i94    
+http://openapi.clearspending.ru/mashapeapi/v3/suppliers/select/?regioncode=35&orgform=i94    
 Поиск по региону и форме организации с убыванием по сумме контрактов:
-http://api.clearspending.ru/mashapeapi/v3/suppliers/select/?regioncode=35&orgform=i94&sort=-contractsSum
+http://openapi.clearspending.ru/mashapeapi/v3/suppliers/select/?regioncode=35&orgform=i94&sort=-contractsSum
