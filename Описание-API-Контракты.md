@@ -6,8 +6,8 @@
 **id** - в случае отсутствия regnum у контракта.  
 
 ###Примеры  
-http://openapi.clearspending.ru/mashapeapi/v3/contracts/get/?regnum=0173100000414000011  
-http://openapi.clearspending.ru/mashapeapi/v3/contracts/get/?id=979bf153-27d6-4a9b-9d95-4ddc1e2ec91f
+http://openapi.clearspending.ru/restapi/v3/contracts/get/?regnum=0173100000414000011  
+http://openapi.clearspending.ru/restapi/v3/contracts/get/?id=979bf153-27d6-4a9b-9d95-4ddc1e2ec91f
 
 ## Полнотекстовый поиск по контрактам (search)
 ### Описание 
@@ -41,9 +41,9 @@ http://openapi.clearspending.ru/mashapeapi/v3/contracts/get/?id=979bf153-27d6-4a
 
 ###Примеры полнотекстового поиска по контрактам
 Поиск по диапазону цен:  
-http://openapi.clearspending.ru/mashapeapi/v3/contracts/search/?pricerange=10000-50000  
+http://openapi.clearspending.ru/restapi/v3/contracts/search/?pricerange=10000-50000  
 Поиск в диапазоне цены с убыванием по цене:    
-http://openapi.clearspending.ru/mashapeapi/v3/contracts/search/?customerregion=05&sort=-price
+http://openapi.clearspending.ru/restapi/v3/contracts/search/?customerregion=05&sort=-price
 
 
 ## Выборка по контрактам (select)
@@ -76,6 +76,6 @@ http://openapi.clearspending.ru/mashapeapi/v3/contracts/search/?customerregion=0
 
 ###Поиск выборки по контрактам
 Выборка всех контрактов в экономическом секторе "Сельское хозяйство, охота и лесоводство", заключенных в соответствии с 94-ФЗ:  
-http://openapi.clearspending.ru/mashapeapi/v3/contracts/select/?fz=94&industrial=A  
+http://openapi.clearspending.ru/restapi/v3/contracts/select/?fz=94&industrial=A  
 Поиск в диапазоне цены с убыванием по цене:  
-http://openapi.clearspending.ru/mashapeapi/v3/contracts/select/?pricerange=10000-50000&sort=-price  
+http://openapi.clearspending.ru/restapi/v3/contracts/select/?pricerange=10000-50000&sort=-price  
