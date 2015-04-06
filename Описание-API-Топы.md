@@ -22,6 +22,6 @@
 **sort** - поле сортировки (contractsCount, contractsSum).     
 
 ###Примеры
-http://api.clearspending.ru/mashapeapi/v3/contracts/top/?year=2013&sort=-signDate  
-http://api.clearspending.ru/mashapeapi/v3/npo/top/?stattype=sum&sort=-contractsSum  
-http://api.clearspending.ru/mashapeapi/v3/suppliers/top/?stattype=sum&sort=-contractsSum 
+http://openapi.clearspending.ru/mashapeapi/v3/contracts/top/?year=2013&sort=-signDate  
+http://openapi.clearspending.ru/mashapeapi/v3/npo/top/?stattype=sum&sort=-contractsSum  
+http://openapi.clearspending.ru/mashapeapi/v3/suppliers/top/?stattype=sum&sort=-contractsSum 
