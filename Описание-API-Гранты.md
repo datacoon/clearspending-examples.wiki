@@ -6,7 +6,7 @@
 **id** - у грантов отсутствовали уникальные идентификаторы, были добавлены искусственные идентификаторы.  
 
 ###Примеры  
-http://api.clearspending.ru/mashapeapi/v3/grants/get/?id=42
+http://openapi.clearspending.ru/mashapeapi/v3/grants/get/?id=42
 
 ## Полнотекстовый поиск по грантам (search)
 ### Описание 
@@ -29,9 +29,9 @@ http://api.clearspending.ru/mashapeapi/v3/grants/get/?id=42
 
 ### Примеры полнотекстовый поиск по грантам
 Поиск грантов, которые выиграли в Туле:  
-http://api.clearspending.ru/mashapeapi/v3/grants/search/?grant_status=winner&address_search=%D0%A2%D1%83%D0%BB%D0%B0     
+http://openapi.clearspending.ru/mashapeapi/v3/grants/search/?grant_status=winner&address_search=%D0%A2%D1%83%D0%BB%D0%B0     
 Поиск организаций, в название которых входит "Щит" и которые участвовали в грантах:   
-http://api.clearspending.ru/mashapeapi/v3/grants/search/?name_organization_search=%D0%A9%D0%B8%D1%82
+http://openapi.clearspending.ru/mashapeapi/v3/grants/search/?name_organization_search=%D0%A9%D0%B8%D1%82
 
 
 ## Выборка по грантам (select)
@@ -51,4 +51,4 @@ http://api.clearspending.ru/mashapeapi/v3/grants/search/?name_organization_searc
  
 ###Примеры выборки по грантам 
 Гранты, которые выиграли в 2013 году, страница 3:  
-http://api.clearspending.ru/mashapeapi/v3/grants/select/?status=winner&year=2013&page=3
+http://openapi.clearspending.ru/mashapeapi/v3/grants/select/?status=winner&year=2013&page=3
