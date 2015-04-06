@@ -6,7 +6,7 @@
 **id** - в случае отсутствия spzregnum.  
 
 ### Примеры  
-http://api.clearspending.ru/mashapeapi/v3/customers/get/?spzregnum=01731000070  
+http://openapi.clearspending.ru/mashapeapi/v3/customers/get/?spzregnum=01731000070  
 
 
 ## Полнотекстовый поиск по заказчикам (search)  
@@ -45,13 +45,13 @@ http://api.clearspending.ru/mashapeapi/v3/customers/get/?spzregnum=01731000070
 
 ### Примеры полнотекстового поиска по заказчикам
 Поиск по регистрационному номеру:  
-http://api.clearspending.ru/mashapeapi/v3/customers/search/?spzregnum=01731000070
+http://openapi.clearspending.ru/mashapeapi/v3/customers/search/?spzregnum=01731000070
 
 Поиск по типу организации:  
-http://api.clearspending.ru/mashapeapi/v3/customers/search/?orgtype=3
+http://openapi.clearspending.ru/mashapeapi/v3/customers/search/?orgtype=3
 
 Поиск типу организации с убыванием по сумме контрактов:
-http://api.clearspending.ru/mashapeapi/v3/customers/search/?orgtype=3&sort=-contractsSum
+http://openapi.clearspending.ru/mashapeapi/v3/customers/search/?orgtype=3&sort=-contractsSum
 
 
 ## Выборка по заказчикам (select)  
@@ -85,10 +85,10 @@ http://api.clearspending.ru/mashapeapi/v3/customers/search/?orgtype=3&sort=-cont
 
 ### Примеры выборки по заказчикам
 Поиск по регистрационному номеру:  
-http://api.clearspending.ru/mashapeapi/v3/customers/select/?spzregnum=01731000070
+http://openapi.clearspending.ru/mashapeapi/v3/customers/select/?spzregnum=01731000070
 
 Поиск по типу организации:  
-http://api.clearspending.ru/mashapeapi/v3/customers/select/?orgtype=3
+http://openapi.clearspending.ru/mashapeapi/v3/customers/select/?orgtype=3
 
 Поиск по типу организации с убыванием по сумме контрактов:
-http://api.clearspending.ru/mashapeapi/v3/customers/select/?orgtype=3&sort=-contractsSum
+http://openapi.clearspending.ru/mashapeapi/v3/customers/select/?orgtype=3&sort=-contractsSum
