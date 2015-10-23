@@ -11,7 +11,7 @@ http://openapi.clearspending.ru/restapi/v3/contracts/get/?id=979bf153-27d6-4a9b-
 
 ## Полнотекстовый поиск по контрактам (search)
 ### Описание 
-Используется для [поиска по системе закупок](http://api.clearspending.ru/contract/).
+URL без параметров:` http://openapi.clearspending.ru/restapi/v3/contracts/search/`  
 Искусственное ограничение на выдачу: 500. 
 
 **productsearch** - полнотекстовый поиск по всем предметам в контракте;            
