@@ -59,7 +59,7 @@ http://openapi.clearspending.ru/restapi/v3/contracts/search/?customerregion=05&s
 **okpd** - поиск по коду ОКПД в контракте;    
 **budgetlevel**  - поиск по уровню бюджета;  
 **customerregion** - поиск по региону заказчика _(используются числовые коды регионов)_;   
-**industrial** - [отрасль экономики](http://www.mosclassific.ru/mClass/okdp_view.php) _(использовать букву раздела в запросе)_;  
+**industrial** - [отрасль экономики](http://traditio.wiki/%D0%9E%D0%9A%D0%94%D0%9F) _(использовать букву раздела в запросе)_;  
 **currentstage** - состояние контракта;  
 **daterange** - дата **подписания** контракта _(dd.mm.yyyy-dd.mm.yyyy)_;  
 **pricerange** - диапазон цен контракта _(minFloat-maxFloat)_;  
