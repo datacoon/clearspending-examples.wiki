@@ -1,46 +1,139 @@
-# Быстрая справка
-### Получить субсидию по реестровому номеру
-https://api.sub.clearspending.ru/v1/subsidy/{regNum}/
-**Например**: https://api.sub.clearspending.ru/v1/subsidy/72516003001
+<a name="contents"><h1>Содержание</h1></a>
+* [Быстрая справка](#quick-start)
+* [Субсидии](#subsidies)
+    - [Источник данных по субсидиям](#subs-source)
+    - [Фильтры для субсидий](#subs-filters)
+    - [Документация к структуре данных](#subs-docs)
+    - [Добавленные поля по субсидиям](#subs-added-fields)
+* [Организации](#organizations)
+    - [Источник данных по распределителям и получателям](#orgs-source)
+    - [Терминология](#terms)
+    - [Документация на сайте источника](#org-docs)
+    - [Добавленные поля](#org-added-fields)
+    - [Фильтры для распределителей](#distributors)
+    - [Фильтры для получателей](#receivers)
+* [Специальные поля](#tech-fields)
 
-### Получить распределителя по реестровому коду
+<a name="quick-start"><h1>Быстрая справка</h1></a>
+**Эндпойнты**  
+* Субсидии: https://api.sub.clearspending.ru/v1/subsidy/
+* Распределители: https://api.sub.clearspending.ru/v1/distributor/
+* Получатели: https://api.sub.clearspending.ru/v1/receiver/
 
-### Получить получателя по реестровому коду
-
-# Субсидии
-
-### Источник данных
-Данные о федеральных субсидиях взяты из [Реестра соглашений](https://bit.ly/2SlJavp), публикуемого Федеральным Казначейством России в системе ЕПБС. API проекта в целом сохраняет структуру данных Реестра, однако в нее добавлены дополнительные корректирующие поля.
-
-### GET
-Получить данные конкретного соглашения по реестровому номеру:
-https://api.sub.clearspending.ru/v1/subsidy/{regNum}/
-
+**Получить субсидию по реестровому номеру**  
+https://api.sub.clearspending.ru/v1/subsidy/{regNum}/  
 Например: https://api.sub.clearspending.ru/v1/subsidy/72516003001
 
-### Описание фильтров
+**Получить распределителя по реестровому коду**  
+https://api.sub.clearspending.ru/v1/distributor/{code}/  
+Например: https://api.sub.clearspending.ru/v1/distributor/00100069
 
+**Получить получателя по реестровому коду**  
+https://api.sub.clearspending.ru/v1/receiver/{code}/  
+Например: https://api.sub.clearspending.ru/v1/receiver/00100386
 
-Документация на сайте источника
-Паспорт данных по субсидиям в ЕПБС https://bit.ly/2AiVu8J
+<a name="subsidies"><h1>Субсидии</h1></a>
+**Адрес:** https://api.sub.clearspending.ru/v1/subsidy/
 
-Добавленные поля
+Получить данные конкретного соглашения по реестровому номеру:  
+https://api.sub.clearspending.ru/v1/subsidy/{regNum}/  
+Например: https://api.sub.clearspending.ru/v1/subsidy/72516003001
 
-https://api.sub.clearspending.ru/v1/subsidy/
+<a name="subs-source"><h2>Источник данных по субсидиям</h2></a> 
+Данные о федеральных субсидиях взяты из [Реестра соглашений](https://bit.ly/2SlJavp), публикуемого Федеральным Казначейством России в системе ЕПБС. API проекта в целом сохраняет структуру данных Реестра, однако в нее добавлены дополнительные корректирующие поля.
 
-# Распределители и получатели
-Источник данных
+<a name="subs-filters"><h2>Фильтры для субсидий</h2></a>
+* **info_code** Фильтр по коду вида соглашения. Пример: https://api.sub.clearspending.ru/v1/subsidy/?info_code=123
 
-Что такое получатели и распределители. Разница между ГРБС и распределителем
+|Код|Значение|
+|---|---|
+|121|Соглашения (договора), заключенные ГРБС о предоставлении субсидий из федерального бюджета|
+|123|Соглашения, заключенные ГРБС о предоставлении межбюджетных трансфертов из федерального бюджета бюджетам субъектов РФ|
+|130|Нормативно правовой акт|
 
-Документация на сайте источника
+* **plans_kbk** Фильтр по КБК. Пример: https://api.sub.clearspending.ru/v1/subsidy/?plans_kbk=72504122210165080821
+* **info_regNum** Фильтр по реестровому номеру субсидии. Пример: https://api.sub.clearspending.ru/v1/subsidy/?info_regNum=72516003001 (Аналог запроса GET)
+* **info_sum** Фильтр по сумме субсидии. Значение передается как диапазон между минимальной и максимальной суммой в формате `минимальная_сумма:максимальная_сумма`. Пример: https://api.sub.clearspending.ru/v1/subsidy/?info_sum=10000:20000
+* **receiver_inn** Фильтр по ИНН получателя субсидии. Пример: https://api.sub.clearspending.ru/v1/subsidy/?receiver_inn=7729082090
+* **receiver_codeBudgetreg** Фильтр по реестровому коду получателя субсидии. Пример: https://api.sub.clearspending.ru/v1/subsidy/?receiver_codeBudgetreg=00100386
+* **receiver_kpp** Фильтр по КПП получателя субсидии. Имеет смысл использовать в сочетании с ИНН. Пример: https://api.sub.clearspending.ru/v1/subsidy/?receiver_inn=7729082090&receiver_kpp=772901001
+* **receiver_localAddress_regionCodeFixed** Фильтр по коду региона получателя субсидии. Пример:
+https://api.sub.clearspending.ru/v1/subsidy/?receiver_localAddress_regionCodeFixed=02
+* **grbs_kbkInput** Фильтр по коду ГРБС. Пример: https://api.sub.clearspending.ru/v1/subsidy/?grbs_kbkInput=007
+* **grbs_codeBudgetreg** Фильтр по реестровому коду распределителя. Пример: https://api.sub.clearspending.ru/v1/subsidy/?grbs_codeBudgetreg=00100069
+* **grbs_inn** Фильтр по ИНН распределителя. Пример: https://api.sub.clearspending.ru/v1/subsidy/?grbs_inn=7707780887
+* **grbs_kpp** Фильтр по КПП распределителя. Имеет смысл использовать в сочетании с ИНН. Пример: https://api.sub.clearspending.ru/v1/subsidy/?grbs_inn=7707780887&grbs_kpp=770701001
+* **info_dateAgreem** Фильтр по дате подписания соглашения. Значение передается в формате `ГГГГ-ММ-ДД:ГГГГ-ММ-ДД`. Пример: https://api.sub.clearspending.ru/v1/subsidy/?info_dateAgreem=2015-12-31:2016-12-31
+* **info_dateUpdate** Фильтр по дате обновления. Принимает значение в формате `ГГГГ-ММ-ДД:ГГГГ-ММ-ДД`. Пример: https://api.sub.clearspending.ru/v1/subsidy/?info_dateUpdate=2018-12-01:2018-12-06
+* **info_endDate** Фильтр по дате окончания действия соглашения. Значение передается в формате `ГГГГ-ММ-ДД:ГГГГ-ММ-ДД`. Пример: https://api.sub.clearspending.ru/v1/subsidy/?info_endDate=2015-12-31:2016-12-31
 
+### Также возможны операции:
+* **search** Полнотекстовый поиск по наименованию распределителя, наименованию получателя или реестровому номеру субсидии. Пример: 
+https://api.sub.clearspending.ru/v1/subsidy/?search=росатом
+* **sort** Сортировка выдачи по полям: `info.dateAgreem`, `info.dateUpdate`, `info.sum`. Для сортировки по убыванию необходимо добавить в запрос параметр `desc=True`.
+Примеры сортировки:  
+https://api.sub.clearspending.ru/v1/subsidy/?sort=info.dateAgreem  
+https://api.sub.clearspending.ru/v1/subsidy/?sort=info.dateAgreem&desc=True
 
+<a name="subs-docs"><h2>Документация к структуре данных</h2></a>
+С документацией по структуре данных и значениям полей в выдаче можно ознакомиться на сайте публикатора в [Паспорте данных по субсидиям](https://bit.ly/2AiVu8J). Основная часть структуры исходных данных, а также названия исходных полей сохранены и в этом проекте.
 
-Добавленные поля
+<a name="subs-added-fields"><h2>Добавленные поля</h2></a>
+В целях коррекции заведомо неправильных значений или упрощения структуры исходных данных в базу проекта были добавлены вспомогательные поля, которых нет в исходных данных.
 
-## Распределители
-https://api.sub.clearspending.ru/v1/distributor/
+|Поле|Значение|
+|---|---|
+|`grbs.codeBudgetreg`|Код распределителя по Сводному реестру. Поле соответствует исходному атрибуту `grbs.codeReestr` и добавлено с целью унификации формата значений, содержащихся в исходном поле|
+|`receiver.codeBudgetreg`|Код получателя по Сводному реестру. Поле соответствует исходному атрибуту `receiver.codeReestr` и добавлено потому, что исходное поле зачастую остается незаполненным. В таких случаях корректирующее поле по возможности заполняется реестровым кодом, взятым напрямую из Сводного реестра через связку по ИНН-КПП|
+|`receiver.localAddress.regionCodeFixed`|Код региона получателя субсидии. Это поле корректирует значения исходного `receiver.localAddress.regionCode`, которое во многих случаях содержит неправильные значения. Это поле заполняется на основании анализа  более корректных (но менее унифицированных) значений, указанных в поле `receiver.localAddress.regionName`|
+|`plansNormalized`|Поле, унифицирующее структуру для данных, содержащихся в исходных полях `plansSubject` и `plans`|
+|`plansNormalized.sumLastYrExec`|Сумма исполненного обязательства прошлых лет|
+|`plansNormalized.sumLastYrNexec`|Сумма неисполненного обязательства прошлых лет|
+|`plansNormalized.purpose`|Текстовое пояснение цели и направления расходования средств|
+|`plansNormalized.kbkCode`|КБК по которому предусмотрены ЛБО на предоставление субсидии|
+|`plansNormalized.byYear`|Детализация по годам|
+|`plansNormalized.byYear.[ГОД].total`|Общая сумма за год|
+|`plansNormalized.byYear.[ГОД].byMonth`|Детализация по месяцам|
+
+<a name="organizations"><h1>Организации</h1></a>
+<a name="orgs-source"><h2>Источник данных по распределителям и получателям</h2></a>
+Данные об организациях взяты из Реестра участников бюджетного процесса, а также юридических лиц, не являющихся участниками бюджетного процесса ([Сводный реестр](https://bit.ly/2SnFn0F)), публикуемого Федеральным Казначейством России в системе ЕПБС. API проекта в целом сохраняет структуру данных Реестра, однако в нее добавлены дополнительные поля.
+
+<a name="terms"><h2>Терминология</h2></a>
+В контексте субсидий все организации можно разделить на те, которые распределяют субсидии (**распределители**), и те, которые их получают (**получатели**). Некоторые организации могут быть одновременно и распределителями, и получателями (например, МГУ им. Ломоносова).  
+В базе к получателям относятся все организации, которые получили хотя бы одну субсидию. К распределителям, соответственно, - те, которые хотя бы раз выдали субсидию.  
+Важно понимать разницу между терминами "Главный распорядитель бюджетных средств" (ГРБС) и "распределитель".  
+**ГРБС** - это организация, которая в текущий период времени имеет право распределять федеральные бюджетные средства. Это право фиксируется на законодательном уровне. Со временем список ГРБС может меняться.  
+**Распределитель** - это рабочий термин, который мы используем для того, чтобы обозначить организацию, которая когда-либо была ГРБС. Но не все распределители в базе обладают правами ГРБС на настоящий момент. Некоторые из них, возможно, уже больше не существуют. Иными словами, распределителей в базе заведомо больше, чем фактически действующих ГРБС.
+
+<a name="org-docs"><h2>Документация на сайте источника</h2></a>
+С документацией по структуре данных и значениям полей в выдаче можно ознакомиться на сайте публикатора в [Паспорте данных по Сводному реестру](https://bit.ly/2LCnDfp). Основная часть структуры исходных данных, а также названия исходных полей сохранены и в этом проекте. Также к ним добавлены некоторые вспомогательные поля. Эти добавленные вспомогательные поля одинаковы для всех организаций.
+
+<a name="org-added-fields"><h2>Добавленные поля</h2></a>
+
+|Поле|Значение|
+|---|---|
+|`subsReceivedTotalCount`|Количество субсидидий, полученных организацией|
+|`subsDistributedTotalCount`|Количество субсидидий, распределенных организацией|
+|`subsDistributedTotalSum`|Сумма субсидидий, распределенных организацией|
+|`isGrbs`|Это поле заполняется на основании признаков того, что организация в настоящий момент обладает правами ГРБС. Возможные значения: `true` (есть признаки ГРБС), `false` (есть признаки, что это не ГРБС), `null` (неизвестно).|
+|`subsReceivers`|Информация о получателях субсидий, распределенных организацией|
+|`subsReceivers.codeReestr`|Реестровый код получателя|
+|`subsReceivers.fullName`|Наименование получателя|
+|`subsReceivers.inn`|ИНН получателя|
+|`subsReceivers.kpp`|КПП получателя|
+|`subsReceivers.subsCount`|Количество соглашений о субсидях, заключенных с получателем|
+|`subsDistributors`|Информация о распределителях, от которых организация получала субсидии|
+|`subsDistributors.codeReestr`|Реестровый код распределителя|
+|`subsDistributors.fullName`|Наименование распределителя|
+|`subsDistributors.inn`|ИНН распределителя|
+|`subsDistributors.kpp`|КПП распределителя|
+|`subsDistributors.subsCount`|Количество субсидий, полученных от распределителя|
+
+<a name="distributors"><h2>Фильтры для распределителей</h2></a>
+Адрес: https://api.sub.clearspending.ru/v1/distributor/  
+Получить данные о конкретном распределителе по реестровому коду: https://api.sub.clearspending.ru/v1/distributor/{code}/   
+Например: https://api.sub.clearspending.ru/v1/distributor/00100069
 * **grbs_code** Фильтрация по коду ГРБС. Пример: https://api.sub.clearspending.ru/v1/distributor/?grbs_code=007
 * **ogrn** Фильтрация по ОГРН. Пример: https://api.sub.clearspending.ru/v1/distributor/?ogrn=1127746554320
 * **orgTypeCode** Фильтрация по коду типа организации. Пример: https://api.sub.clearspending.ru/v1/distributor/?orgTypeCode=03
@@ -59,14 +152,8 @@ https://api.sub.clearspending.ru/v1/distributor/
 * **code** Фильтрация по коду организации в Сводном реестре. Пример: https://api.sub.clearspending.ru/v1/distributor/?code=00100069
 * **inn** Фильтрация по ИНН. Пример: https://api.sub.clearspending.ru/v1/distributor/?inn=7707780887
 * **kpp** Фильтрация по КПП. Фактически имеет смысл только в сочетании с ИНН. Пример: https://api.sub.clearspending.ru/v1/distributor/?inn=7707780887&kpp=770701001
-##Получатели
-https://api.sub.clearspending.ru/v1/receiver/
-* **search** Полнотекстовый поиск по наименованию, ИНН или реестровому коду распределителя. Пример: https://api.sub.clearspending.ru/v1/distributor/?search=минфин
-* **regionCode** Фильтрация по коду региона получателя. Пример: https://api.sub.clearspending.ru/v1/receiver/?regionCode=02
-* **ogrn** Фильтрация по ОГРН. Пример: https://api.sub.clearspending.ru/v1/receiver/?ogrn=1037700258694
-* **orgTypeCode** Фильтрация по коду типа организации. Пример: https://api.sub.clearspending.ru/v1/receiver/?orgTypeCode=03
 
-Возможны операции:
+### Также возможны операции:
 * **search** Полнотекстовый поиск по наименованию, ИНН или реестровому коду распределителя. Пример: https://api.sub.clearspending.ru/v1/distributor/?search=минфин
 * **sort** Сортировка по количеству и сумме распределенных и полученных субсидий. По умолчанию сортировка производится по возрастанию. Для сортировки по убыванию необходимо добавить в запрос параметр `desc=True`.
 
@@ -76,9 +163,17 @@ https://api.sub.clearspending.ru/v1/receiver/
 |subsDistributedTotalSum|Сумма распределенных субсидий|
 |subsReceivedTotalCount|Количество полученных субсидий|
 
-Примеры сортировки:
-* https://api.sub.clearspending.ru/v1/distributor/?orgTypeCode=03&sort=subsDistributedTotalCount
-* https://api.sub.clearspending.ru/v1/distributor/?orgTypeCode=03&sort=subsDistributedTotalCount&desc=True
+Примеры сортировки:  
+https://api.sub.clearspending.ru/v1/distributor/?orgTypeCode=03&sort=subsDistributedTotalCount  
+https://api.sub.clearspending.ru/v1/distributor/?orgTypeCode=03&sort=subsDistributedTotalCount&desc=True
+
+<a name="receivers"><h2>Фильтры для получателей</h2></a>
+Адрес: https://api.sub.clearspending.ru/v1/receiver/  
+Получить данные о конкретном получателе по реестровому коду: https://api.sub.clearspending.ru/v1/receiver/{code}/  
+Например: https://api.sub.clearspending.ru/v1/receiver/00100386
+* **regionCode** Фильтрация по коду региона получателя. Пример: https://api.sub.clearspending.ru/v1/receiver/?regionCode=02
+* **ogrn** Фильтрация по ОГРН. Пример: https://api.sub.clearspending.ru/v1/receiver/?ogrn=1037700258694
+* **orgTypeCode** Фильтрация по коду типа организации. Пример: https://api.sub.clearspending.ru/v1/receiver/?orgTypeCode=03
 
 |Код|Значение|
 |---|---|
@@ -95,11 +190,14 @@ https://api.sub.clearspending.ru/v1/receiver/
 * **inn** Фильтрация по ИНН. Пример: https://api.sub.clearspending.ru/v1/receiver/?inn=7729082090
 * **kpp** Фильтрация по КПП. Фактически имеет смысл только в сочетании с ИНН. Пример: https://api.sub.clearspending.ru/v1/receiver/?inn=7729082090&kpp=772901001
 
+### Также возможны операции:
+* **search** Полнотекстовый поиск по наименованию, ИНН или реестровому коду получателя. Пример: https://api.sub.clearspending.ru/v1/receiver/?search=мгу
+* **sort** Сортировка по количеству полученных субсидий (`subsReceivedTotalCount`). По умолчанию сортировка производится по возрастанию. Для сортировки по убыванию необходимо добавить в запрос параметр `desc=True`. Примеры сортировки:  
+https://api.sub.clearspending.ru/v1/receiver/?orgTypeCode=03&sort=subsReceivedTotalCount  
+https://api.sub.clearspending.ru/v1/receiver/?orgTypeCode=03&sort=subsReceivedTotalCount&desc=True
 
-
-
-
-
-
-
-
+<a name="tech-fields"><h1>Специальные поля</h1></a>
+Эти поля присутствуют в любой выдаче проекта независимо от тематики.
+* **total** Количество записей, найденных по запросу.
+* **count** Число записей на странице.
+* **page** Номер страницы.
