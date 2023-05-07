@@ -49,6 +49,6 @@ http://openapi.clearspending.ru/restapi/v3/grants/search/?name_organization_sear
 **page** - страница в выдаче;  
 **perpage** - количество записей в одном запросе (max - 50).  
  
-###Примеры выборки по грантам 
+### Примеры выборки по грантам 
 Гранты, которые выиграли в 2013 году, страница 3:  
 http://openapi.clearspending.ru/restapi/v3/grants/select/?status=winner&year=2013&page=3
